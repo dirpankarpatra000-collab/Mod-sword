@@ -78,7 +78,10 @@ public class AadiForceClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
 
             if (client.player == null || client.level == null) {
-                EnergySphereRenderer.reset();
+    wasCharging = false;
+    chargeTicks = 0;
+    EnergySphereRenderer.reset();
+    return;
             }
 
             boolean holding = energySphereKey.isDown();
