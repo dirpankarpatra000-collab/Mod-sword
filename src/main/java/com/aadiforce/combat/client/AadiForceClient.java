@@ -78,16 +78,16 @@ public class AadiForceClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
 
             if (client.player == null || client.level == null) {
-                wasCharging = false;
-                chargeTicks = 0;
-                return;
+                EnergySphereRenderer.reset();
             }
 
             boolean holding = energySphereKey.isDown();
 
             if (holding) {
-                wasCharging = true;
-                chargeTicks++;
+    wasCharging = true;
+    chargeTicks++;
+
+    EnergySphereRenderer.tick(true, chargeTicks);
 
                 Vec3 look = client.player.getLookAngle();
                 Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize();
@@ -136,7 +136,8 @@ public class AadiForceClient implements ClientModInitializer {
                 );
 
                 wasCharging = false;
-                chargeTicks = 0;
+chargeTicks = 0;
+EnergySphereRenderer.reset();
             }
         });
     }
