@@ -15,6 +15,9 @@
     ],
     "client": [
       "com.aadiforce.combat.client.AadiForceClient"
+    ],
+    "modmenu": [
+      "com.aadiforce.combat.client.AadiForceModMenu"
     ]
   },
   "depends": {
@@ -22,15 +25,8 @@
     "minecraft": "26.3",
     "java": ">=25",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
-"entrypoints": {
-  "main": [
-    "com.aadiforce.combat.AadiForceCombat"
-  ],
-  "client": [
-    "com.aadiforce.combat.client.AadiForceClient"
-  ],
-  "modmenu": [
-    "com.aadiforce.combat.client.AadiForceModMenu"
-  ]
-},
+}
