@@ -12,6 +12,9 @@
   "entrypoints": {
     "main": [
       "com.aadiforce.combat.AadiForceCombat"
+    ],
+    "client": [
+      "com.aadiforce.combat.client.AadiForceClient"
     ]
   },
   "depends": {
