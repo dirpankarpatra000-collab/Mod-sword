@@ -92,6 +92,7 @@ public class AadiForceClient implements ClientModInitializer {
     chargeTicks++;
 
     EnergySphereRenderer.tick(true, chargeTicks);
+                FireSphereWorldRenderer.setVisible(true);
 
                 Vec3 look = client.player.getLookAngle();
                 Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize();
@@ -143,6 +144,7 @@ public class AadiForceClient implements ClientModInitializer {
                 FireSphereWorldRenderer.setVisible(false);
 chargeTicks = 0;
 EnergySphereRenderer.reset();
+                FireSphereWorldRenderer.setVisible(false);
             }
         });
     }
