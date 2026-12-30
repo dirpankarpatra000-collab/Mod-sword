@@ -1,0 +1,23 @@
+
+{
+  "schemaVersion": 1,
+  "id": "aadiforcecombat",
+  "version": "${version}",
+  "name": "AadiForce Combat",
+  "description": "Anime-inspired combat, weapon combos and elemental abilities.",
+  "authors": [
+    "AadiForce"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.aadiforce.combat.AadiForceCombat"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
