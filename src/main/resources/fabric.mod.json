@@ -23,4 +23,14 @@
     "java": ">=25",
     "fabric-api": "*"
   }
-}
+"entrypoints": {
+  "main": [
+    "com.aadiforce.combat.AadiForceCombat"
+  ],
+  "client": [
+    "com.aadiforce.combat.client.AadiForceClient"
+  ],
+  "modmenu": [
+    "com.aadiforce.combat.client.AadiForceModMenu"
+  ]
+},
