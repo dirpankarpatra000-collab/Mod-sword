@@ -20,7 +20,7 @@ repositories {
         url = "https://maven.terraformersmc.com/"
     }
 }
-}
+
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
