@@ -88,6 +88,7 @@ public class AadiForceClient implements ClientModInitializer {
 
             if (holding) {
     wasCharging = true;
+                FireSphereWorldRenderer.setVisible(true);
     chargeTicks++;
 
     EnergySphereRenderer.tick(true, chargeTicks);
@@ -139,6 +140,7 @@ public class AadiForceClient implements ClientModInitializer {
                 );
 
                 wasCharging = false;
+                FireSphereWorldRenderer.setVisible(false);
 chargeTicks = 0;
 EnergySphereRenderer.reset();
             }
