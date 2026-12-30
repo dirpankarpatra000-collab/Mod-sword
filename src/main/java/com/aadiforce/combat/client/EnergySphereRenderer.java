@@ -3,35 +3,46 @@ package com.aadiforce.combat.client;
 
 public class EnergySphereRenderer {
 
-    // Starting sphere size
-    private static final float START_SIZE = 0.2f;
+    private static int chargeTicks = 0;
+    private static int animationAge = 0;
+    private static boolean charging = false;
 
-    // Final sphere size
-    private static final float MAX_SIZE = 1.0f;
-
-    // Calculate charging animation
-    public static float getChargeScale(float progress) {
-
-        progress = Math.max(0.0f, Math.min(1.0f, progress));
-
-        return START_SIZE +
-                (MAX_SIZE - START_SIZE) * progress;
+    public static void tick(boolean isCharging, int ticks) {
+        charging = isCharging;
+        chargeTicks = Math.max(0, ticks);
+        animationAge++;
     }
 
-    // Add a gentle energy pulse
-    public static float getPulse(float age) {
+    public static boolean isCharging() {
+        return charging;
+    }
 
+    public static float getChargeProgress() {
+        return Math.min(chargeTicks / 40.0f, 1.0f);
+    }
+
+    public static float getChargeScale() {
+        float progress = getChargeProgress();
+
+        return 0.2f + (0.8f * progress);
+    }
+
+    public static float getPulse() {
         return 1.0f +
-                (float) Math.sin(age * 0.15f) * 0.05f;
+            (float) Math.sin(animationAge * 0.15f) * 0.05f;
     }
 
-    // Combine growth and pulse
-    public static float getFinalScale(
-            float progress,
-            float age
-    ) {
+    public static float getFinalScale() {
+        if (!charging) {
+            return 0.0f;
+        }
 
-        return getChargeScale(progress) *
-                getPulse(age);
+        return getChargeScale() * getPulse();
+    }
+
+    public static void reset() {
+        charging = false;
+        chargeTicks = 0;
+        animationAge = 0;
     }
 }
